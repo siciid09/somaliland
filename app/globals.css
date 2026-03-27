@@ -1,26 +1,114 @@
-@import "tailwindcss";
+/* 1. Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 2. Standard Tailwind Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 3. Base Layer: Global HTML/Body resets */
+@layer base {
+  body { 
+    font-family: 'Inter', sans-serif; 
+  }
+  h1, h2, h3, h4, h5, h6 { 
+    font-family: 'Playfair Display', serif; 
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 4. Components Layer: Reusable UI blocks */
+@layer components {
+  /* Custom Tricolor Divider */
+  .tricolor-divider { 
+    display: flex;
+    width: 100%;
+    height: 0.25rem; /* This replaces h-1 */
+  }
+  .tricolor-divider .c-green { 
+    flex: 1;
+    background-color: #00A859; 
+  }
+  .tricolor-divider .c-white { 
+    flex: 1;
+    background-color: #FFFFFF; 
+  }
+  .tricolor-divider .c-red { 
+    flex: 1;
+    background-color: #D92A1C; 
+  }
+
+  /* Ambassador Quote Styling */
+  .ambassador-quote { 
+    position: relative;
+  }
+  .ambassador-quote::before {
+    content: '\201C'; 
+    position: absolute;
+    top: -2.5rem; /* -top-10 */
+    left: -0.5rem; /* -left-2 */
+    font-size: 8rem; /* text-[8rem] */
+    line-height: 1; /* leading-none */
+    pointer-events: none;
+    color: rgba(0, 168, 89, 0.15); 
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* 5. Utilities Layer: Custom functional classes & animations */
+@layer utilities {
+  /* Hero Slideshow Animation */
+  .slide { 
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: opacity 1.5s ease-in-out; 
+  }
+  .slide.active { 
+    opacity: 1;
+    z-index: 10; 
+  }
+
+  /* Hide Scrollbar for specific containers */
+  .no-scrollbar::-webkit-scrollbar { 
+    display: none; 
+  }
+  .no-scrollbar { 
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+  }
+
+  /* Strict Image Constraint Enforcement */
+  .img-portrait { 
+    aspect-ratio: 800 / 1200; 
+    object-fit: cover;
+    width: 100%;
+  }
+
+  /* Modern Hover Animations */
+  .hover-lift { 
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease; 
+  }
+  .hover-lift:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+  }
+
+  .img-zoom-container { overflow: hidden; }
+  .img-zoom { transition: transform 0.7s ease; }
+  .group-hover\:zoom:hover .img-zoom { transform: scale(1.08); }
+
+  /* Ambassador specific physics hover */
+  .ambassador-img { 
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+  }
+  .ambassador-wrapper:hover .ambassador-img { 
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 25px 50px -12px rgba(0, 168, 89, 0.25);
+  }
+}
+
+/* 6. Isolated ID Styles (Outside layers to maintain maximum specificity) */
+#progress-container {
+  padding: 3px; /* Border thickness for the stroke */
 }
